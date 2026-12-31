@@ -114,3 +114,12 @@ test("tests the files on disk, not the commit (see Limits in the README)", () =>
 	writeFileSync(join(project, "check.cjs"), "process.exit(0);\n"); // fixed, but not committed
 	assert.equal(askHook("git push").status, 0);
 });
+
+test("tests the current checkout when the command pushes another one (see Limits in the README)", () => {
+	const other = join(folder, "other");
+	assert.equal(run(`git init "${other}"`).status, 0);
+	commitThatPasses(true);
+	assert.equal(askHook(`git -C "${other}" push`).status, 0); // other has no tests to pass
+	commitThatPasses(false);
+	assert.equal(askHook(`git -C "${other}" push`).status, 2);
+});
