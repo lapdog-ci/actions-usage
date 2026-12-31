@@ -1,0 +1,22 @@
+{
+  "name": "actions-usage",
+  "version": "0.1.0",
+  "description": "Queue time and estimated runner minutes for a GitHub repository's recent Actions runs",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "actions-usage": "node src/cli.ts",
+    "typecheck": "tsc",
+    "test": "node --test",
+    "ci": "pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

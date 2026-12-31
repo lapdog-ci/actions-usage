@@ -1,0 +1,94 @@
+{
+  "jobs": [
+    {
+      "name": "Get changed files",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163789204515",
+      "conclusion": "success",
+      "runner_id": 1000528354,
+      "created_at": "2026-12-31T04:59:23Z",
+      "started_at": "2026-12-31T04:59:27Z",
+      "completed_at": "2026-12-31T04:59:36Z"
+    },
+    {
+      "name": "Lint: node-26, ubuntu-latest",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163789204795",
+      "conclusion": "failure",
+      "runner_id": 1000528355,
+      "created_at": "2026-12-31T04:59:23Z",
+      "started_at": "2026-12-31T04:59:30Z",
+      "completed_at": "2026-12-31T04:59:47Z"
+    },
+    {
+      "name": "Build&Test: node-26, macos-latest",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163789281889",
+      "conclusion": "cancelled",
+      "runner_id": 1000528360,
+      "created_at": "2026-12-31T04:59:36Z",
+      "started_at": "2026-12-31T04:59:40Z",
+      "completed_at": "2026-12-31T05:05:27Z"
+    },
+    {
+      "name": "Build&Test: node-24, ubuntu-latest",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163789281905",
+      "conclusion": "success",
+      "runner_id": 1000528359,
+      "created_at": "2026-12-31T04:59:36Z",
+      "started_at": "2026-12-31T04:59:43Z",
+      "completed_at": "2026-12-31T05:02:00Z"
+    },
+    {
+      "name": "Build&Test: node-22, ubuntu-latest",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163789281924",
+      "conclusion": "success",
+      "runner_id": 1000528357,
+      "created_at": "2026-12-31T04:59:36Z",
+      "started_at": "2026-12-31T04:59:50Z",
+      "completed_at": "2026-12-31T05:02:09Z"
+    },
+    {
+      "name": "Build&Test: node-26, windows-latest",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163789281926",
+      "conclusion": "success",
+      "runner_id": 1000528361,
+      "created_at": "2026-12-31T04:59:36Z",
+      "started_at": "2026-12-31T04:59:39Z",
+      "completed_at": "2026-12-31T05:03:42Z"
+    },
+    {
+      "name": "Build&Test: node-20, ubuntu-latest",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163789281935",
+      "conclusion": "success",
+      "runner_id": 1000528362,
+      "created_at": "2026-12-31T04:59:36Z",
+      "started_at": "2026-12-31T04:59:43Z",
+      "completed_at": "2026-12-31T05:02:09Z"
+    },
+    {
+      "name": "Build&Test: node-26, ubuntu-latest",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163789281976",
+      "conclusion": "success",
+      "runner_id": 1000528358,
+      "created_at": "2026-12-31T04:59:36Z",
+      "started_at": "2026-12-31T04:59:43Z",
+      "completed_at": "2026-12-31T05:01:59Z"
+    },
+    {
+      "name": "Build & Test Passed or Skipped",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163791608548",
+      "conclusion": "cancelled",
+      "runner_id": null,
+      "created_at": "2026-12-31T05:05:28Z",
+      "started_at": "2026-12-31T05:05:28Z",
+      "completed_at": "2026-12-31T05:05:27Z"
+    },
+    {
+      "name": "Build & Test Failed",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/52905183414/job/163791609687",
+      "conclusion": "cancelled",
+      "runner_id": null,
+      "created_at": "2026-12-31T05:05:28Z",
+      "started_at": "2026-12-31T05:05:28Z",
+      "completed_at": "2026-12-31T05:05:27Z"
+    }
+  ]
+}
