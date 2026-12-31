@@ -1,0 +1,31 @@
+{
+  "jobs": [
+    {
+      "name": "AgentScan",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/53053552170/job/164281412976",
+      "conclusion": "success",
+      "runner_id": 1000528530,
+      "created_at": "2026-12-31T23:11:23Z",
+      "started_at": "2026-12-31T23:11:27Z",
+      "completed_at": "2026-12-31T23:11:44Z"
+    },
+    {
+      "name": "Comment and close PR",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/53053552170/job/164281414673",
+      "conclusion": "skipped",
+      "runner_id": null,
+      "created_at": "2026-12-31T23:11:23Z",
+      "started_at": "2026-12-31T23:11:23Z",
+      "completed_at": "2026-12-31T23:11:23Z"
+    },
+    {
+      "name": "Comment and close issue",
+      "html_url": "https://github.com/vitejs/vite/actions/runs/53053552170/job/164281414846",
+      "conclusion": "skipped",
+      "runner_id": null,
+      "created_at": "2026-12-31T23:11:23Z",
+      "started_at": "2026-12-31T23:11:23Z",
+      "completed_at": "2026-12-31T23:11:23Z"
+    }
+  ]
+}
