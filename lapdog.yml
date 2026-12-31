@@ -1,0 +1,7 @@
+# Runs on the author's machine for every pull request.
+checks:
+  - name: typecheck
+    command: pnpm typecheck
+  - name: test
+    command: pnpm test
+cloud_ci_branches: [main]

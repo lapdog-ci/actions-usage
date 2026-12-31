@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "lapdog-ci": "github:lapdog-ci/lapdog-ci#v3.3.0",
     "typescript": "^7.1.2"
   }
 }
