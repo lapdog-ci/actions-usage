@@ -108,3 +108,9 @@ test("does not recognize these pushes (see Limits in the README)", () => {
 		assert.equal(askHook(command).status, 0, command);
 	}
 });
+
+test("tests the files on disk, not the commit (see Limits in the README)", () => {
+	commitThatPasses(false);
+	writeFileSync(join(project, "check.cjs"), "process.exit(0);\n"); // fixed, but not committed
+	assert.equal(askHook("git push").status, 0);
+});
