@@ -134,6 +134,9 @@ test("asks for a separate push when the command also changes folder or branch", 
 	}
 	assert.equal(askHook("git commit -am 'Merge cd and checkout' && git push").status, 0);
 	assert.equal(askHook("cd ../other && git switch other").status, 0);
+	for (const branch of ["ci-cd", "fix/cd", "pre-merge", "fix/checkout", "pull"]) {
+		assert.equal(askHook(`git push -u origin ${branch} 2>&1`).status, 0, branch);
+	}
 });
 
 test("tests the current branch even if the command pushes another (see Limits in the README)", () => {

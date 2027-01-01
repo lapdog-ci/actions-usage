@@ -12,7 +12,7 @@ const PUSH = [
 // The tests see the current folder as it is before the command starts, so these
 // would push code that wasn't tested.
 const PUSHES_OTHER_CODE = [
-	/\b(cd|pushd)\s/,
+	/(?<![-\w./])(cd|pushd)\s/,
 	/\bgit\s([^;&|\n]*\s)?(-C|--git-dir|--work-tree)\b/,
 	new RegExp(`${GIT}(checkout|switch|restore|merge|pull|rebase|reset|revert|cherry-pick|stash)\\b`),
 ];
