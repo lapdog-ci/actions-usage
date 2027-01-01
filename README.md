@@ -41,7 +41,7 @@ It only reads. It makes at least one API request per run, so about 100 each time
 
 ## Pull requests checked by Lapdog
 
-Pull requests here don't wait for a cloud runner. The author's machine runs the checks, and reviewers see the results on the pull request. All of the setup is in [lapdog.yml](lapdog.yml):
+Pull requests here don't wait for a cloud runner. The author's machine runs the checks, and reviewers see the results on the pull request. Lapdog is a dev dependency, and [lapdog.yml](lapdog.yml) lists the checks:
 
 ```yaml
 checks:
