@@ -54,7 +54,7 @@ The hook is a guard rail, not a security boundary.
 - It tests the current folder's files as they are before the command starts. `git push origin other-branch` pushes a branch it didn't test, and a fix that Claude forgot to commit still passes. The safest push is `git push` by itself, from the branch's folder.
 - It reads the text of the command, so it misses a push inside quotes (`bash -c "git push"` or `echo "$(git push)"`), a script, a Git alias or `git subtree push`.
 - It only sees shell commands Claude runs. It doesn't see a push from your own terminal, or a commit made through the GitHub API or an MCP server. A Git `pre-push` hook can cover your terminal and scripts.
-- If Claude works in a folder it can't `cd` into for good, such as a worktree outside the project, it can't push from there. Start Claude in that folder.
+- It blocks `cd ../other && git push`. A subagent, or Claude working outside the folder it was started in, can't change folder first and push second, so it can't push from there. Start Claude in that folder instead.
 
 To stop untested code from merging, also require a check on the pull request.
 
