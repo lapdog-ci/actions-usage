@@ -74,8 +74,7 @@ test("recognizes the ways Claude pushes", () => {
 		"git push",
 		"git add . && git commit -m 'Fix #12' && git push",
 		"git status; git push --force-with-lease",
-		"git -C ../project push origin HEAD",
-		'git -C "../project" -c push.default=current push',
+		"git -c push.default=current push",
 		"# Now that it's fixed, push\ngit push 2>&1 | grep 'feature'",
 		"git commit -F - <<'EOF' && git push\nDon't stop\nEOF",
 		'git commit -m "$(cat <<\'EOF\'\nSay "hi"\nEOF\n)" && git push',
@@ -104,7 +103,7 @@ test("leaves other commands alone", () => {
 
 test("does not recognize these pushes (see Limits in the README)", () => {
 	commitThatPasses(false);
-	for (const command of ['bash -c "git push"', "./release.sh", "git subtree push --prefix docs origin docs"]) {
+	for (const command of ['bash -c "git push"', 'echo "$(git push 2>&1)"', "./release.sh", "git subtree push --prefix docs origin docs"]) {
 		assert.equal(askHook(command).status, 0, command);
 	}
 });
@@ -115,11 +114,31 @@ test("tests the files on disk, not the commit (see Limits in the README)", () =>
 	assert.equal(askHook("git push").status, 0);
 });
 
-test("tests the current checkout when the command pushes another one (see Limits in the README)", () => {
-	const other = join(folder, "other");
-	assert.equal(run(`git init "${other}"`).status, 0);
+test("asks for a separate push when the command also changes folder or branch", () => {
 	commitThatPasses(true);
-	assert.equal(askHook(`git -C "${other}" push`).status, 0); // other has no tests to pass
+	const combined = [
+		"cd ../other && git push -u origin feature",
+		"git -C ../other push",
+		'git -C "../other" -c push.default=current push',
+		"git -C $(git rev-parse --show-toplevel) push",
+		"git --git-dir=../other/.git push",
+		"git merge other && git push origin main",
+		"git checkout other && git push -u origin other",
+		"git commit -am 'Fix' && git pull --rebase && git push",
+		"git switch other && lapdog-ci checks",
+	];
+	for (const command of combined) {
+		const answer = askHook(command);
+		assert.equal(answer.status, 2, command);
+		assert.match(answer.stderr, /push in a separate command/, command);
+	}
+	assert.equal(askHook("git commit -am 'Merge cd and checkout' && git push").status, 0);
+	assert.equal(askHook("cd ../other && git switch other").status, 0);
+});
+
+test("tests the current branch even if the command pushes another (see Limits in the README)", () => {
 	commitThatPasses(false);
-	assert.equal(askHook(`git -C "${other}" push`).status, 2);
+	assert.equal(run("git branch broken").status, 0);
+	commitThatPasses(true);
+	assert.equal(askHook("git push origin broken").status, 0);
 });
