@@ -2,7 +2,10 @@
 
 See how long a repository's GitHub Actions jobs wait for a runner, and roughly how many minutes they use.
 
-This repository is also an example. [A Claude Code hook](.claude/hooks/test-before-push.mjs) runs the tests when Claude tries to push, and blocks the push if they fail.
+This repository is also an example of two ways to check code written with a coding agent:
+
+- [Lapdog](https://github.com/lapdog-ci/lapdog-ci) runs each pull request's checks on the author's machine and [posts the results to GitHub](#pull-requests-checked-by-lapdog).
+- [A Claude Code hook](#the-hook) runs the tests when Claude tries to push, and blocks the push if they fail.
 
 ## Try it
 
@@ -36,6 +39,27 @@ It only reads. It makes at least one API request per run, so about 100 each time
 - **Queue time:** from the job's `created_at` to its `started_at`. GitHub creates a job once the jobs it `needs` have finished, so waiting for those isn't included. When you re-run part of a run, GitHub copies the other jobs with a new `created_at` and their old `started_at`. Those jobs have no usable queue time and are left out of it.
 - **Estimated minutes:** each job's running time, rounded up to a whole minute. This is not your bill. Standard GitHub-hosted runners are free in public repositories, self-hosted runners aren't charged for minutes, and prices differ by runner type.
 
+## Pull requests checked by Lapdog
+
+Pull requests here don't wait for a cloud runner. The author's machine runs the checks, and reviewers see the results on the pull request. All of the setup is in [lapdog.yml](lapdog.yml):
+
+```yaml
+checks:
+  - name: typecheck
+    command: pnpm typecheck
+  - name: test
+    command: pnpm test
+cloud_ci_branches: [main]
+```
+
+Lapdog pushes the branch, runs both commands on the pushed commit, and posts a commit status for each one.
+
+- **Reviewers trust the author's machine.** Anyone who can push to the repository could post a passing status. So [GitHub Actions](.github/workflows/ci.yml) runs the same commands again on `main` after each merge.
+- **The first nine commits have no Lapdog results.** They were made before this repository was on GitHub.
+- **The tests run twice when Claude pushes:** once in the hook, before the push, and once in Lapdog, after it. The hook keeps failing code off GitHub. Lapdog shows reviewers what ran.
+
+To add Lapdog to your own project, follow its [install steps](https://github.com/lapdog-ci/lapdog-ci#install).
+
 ## The hook
 
 | File | What it does |
@@ -62,9 +86,7 @@ To stop untested code from merging, also require a check on the pull request.
 
 `pnpm run ci` runs the type check and the tests. It needs no network, secrets or GitHub login.
 
-Pull requests are checked by [Lapdog](https://github.com/lapdog-ci/lapdog-ci), which runs the commands in [lapdog.yml](lapdog.yml) on the author's machine and posts the results to GitHub. If you will push, run `pnpm exec lapdog-ci init` once in your clone. GitHub Actions runs the same commands on `main`.
-
-With both tools, the tests run twice for each push: once in the hook, and once in Lapdog.
+If you will push, run `pnpm exec lapdog-ci init` once in your clone. After that, `git push` also runs the Lapdog checks.
 
 ## License
 
