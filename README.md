@@ -52,7 +52,18 @@ checks:
 cloud_ci_branches: [main]
 ```
 
-Lapdog pushes the branch, runs both commands on the pushed commit, and posts a commit status for each one.
+Lapdog pushes the branch, runs both commands on the pushed commit, and posts a commit status for each one. This is its output from [pull request #1](https://github.com/lapdog-ci/actions-usage/pull/1), run on 2027-01-01 with Lapdog 3.3.0:
+
+```console
+$ pnpm exec lapdog-ci checks --no-upload
+pushed show-lapdog to origin (f04039a)
+typecheck  passed   3s
+test       passed   11s
+
+posted 2 Commit Statuses to lapdog-ci/actions-usage f04039a; all 2 Checks passed
+```
+
+We left out the progress lines, and a note that no pull request was open yet. GitHub shows the same results on [that commit](https://github.com/lapdog-ci/actions-usage/commit/f04039a).
 
 - **Reviewers trust the author's machine.** Anyone who can push to the repository could post a passing status. So [GitHub Actions](.github/workflows/ci.yml) runs the same commands again on `main` after each merge.
 - **The first nine commits have no Lapdog results.** They were made before this repository was on GitHub.
